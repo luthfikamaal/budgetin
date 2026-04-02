@@ -135,8 +135,8 @@ export default function LaporanView() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="semua">Semua</SelectItem>
-                    <SelectItem value="pemasukan">Pemasukan</SelectItem>
                     <SelectItem value="pengeluaran">Pengeluaran</SelectItem>
+                    <SelectItem value="pemasukan">Pemasukan</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -171,12 +171,12 @@ export default function LaporanView() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border px-4 py-3">
-                  <div className="text-xs text-muted-foreground">Total Pemasukan</div>
-                  <div className="mt-1 font-medium">{formatRupiah(totalPemasukan)}</div>
-                </div>
-                <div className="rounded-xl border px-4 py-3">
                   <div className="text-xs text-muted-foreground">Total Pengeluaran</div>
                   <div className="mt-1 font-medium">{formatRupiah(totalPengeluaran)}</div>
+                </div>
+                <div className="rounded-xl border px-4 py-3">
+                  <div className="text-xs text-muted-foreground">Total Pemasukan</div>
+                  <div className="mt-1 font-medium">{formatRupiah(totalPemasukan)}</div>
                 </div>
               </div>
             </div>
@@ -184,21 +184,21 @@ export default function LaporanView() {
             <div className="grid gap-4 lg:grid-cols-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Distribusi Pemasukan</CardTitle>
-                  <CardDescription>Per kategori</CardDescription>
-                </CardHeader>
-                <CardContent className="h-70">
-                  <PieSection emptyText="Belum ada data pemasukan." data={chartPemasukan} />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
                   <CardTitle>Distribusi Pengeluaran</CardTitle>
                   <CardDescription>Per kategori</CardDescription>
                 </CardHeader>
                 <CardContent className="h-70">
                   <PieSection emptyText="Belum ada data pengeluaran." data={chartPengeluaran} />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Distribusi Pemasukan</CardTitle>
+                  <CardDescription>Per kategori</CardDescription>
+                </CardHeader>
+                <CardContent className="h-70">
+                  <PieSection emptyText="Belum ada data pemasukan." data={chartPemasukan} />
                 </CardContent>
               </Card>
             </div>

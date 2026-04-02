@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { TrendingDown, TrendingUp, UserPen } from "lucide-react";
 import { toast } from "sonner";
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 
 import { useBudgetinStore } from "@/lib/budgetin-store";
 import { formatRupiah } from "@/lib/finance";
@@ -18,7 +17,7 @@ import { getGreeting, useProfile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
 export default function BerandaView() {
-  const { data, today, kategoriAktif, kategoriById, submitTransaksi } = useBudgetinStore();
+  const { data, kategoriById } = useBudgetinStore();
   const { profile, setName } = useProfile();
 
   const totalPemasukan = data.transaksi.filter((t) => t.tipe === "pemasukan").reduce((a, t) => a + t.nominal, 0);
@@ -33,40 +32,11 @@ export default function BerandaView() {
       .slice(0, 5);
   }, [data.transaksi]);
 
-  const [formTipe, setFormTipe] = useState<"pemasukan" | "pengeluaran">("pengeluaran");
-  const [formNominal, setFormNominal] = useState<string>("");
-  const [formKategoriId, setFormKategoriId] = useState<string>("");
-  const [formTanggal, setFormTanggal] = useState<string>(today);
-  const [formCatatan, setFormCatatan] = useState<string>("");
-
   const [profileOpen, setProfileOpen] = useState(false);
   const [profileNameDraft, setProfileNameDraft] = useState("");
 
-  const kategoriUntukForm = useMemo(
-    () => kategoriAktif.filter((k) => k.tipe === formTipe),
-    [kategoriAktif, formTipe],
-  );
-
-  useEffect(() => {
-    const firstId = kategoriUntukForm[0]?.id ?? "";
-    if (!firstId) {
-      if (formKategoriId) setFormKategoriId("");
-      return;
-    }
-
-    const stillValid = kategoriUntukForm.some((k) => k.id === formKategoriId);
-    if (!formKategoriId || !stillValid) setFormKategoriId(firstId);
-  }, [formKategoriId, kategoriUntukForm]);
-
-  useEffect(() => {
-    if (profile.name.trim()) return;
-    setProfileOpen(true);
-  }, [profile.name]);
-
-  useEffect(() => {
-    if (!profileOpen) return;
-    setProfileNameDraft(profile.name);
-  }, [profile.name, profileOpen]);
+  const forceProfileDialogOpen = !profile.name.trim();
+  const effectiveProfileDialogOpen = profileOpen || forceProfileDialogOpen;
 
   return (
     <div className="flex flex-col gap-4">
@@ -76,7 +46,16 @@ export default function BerandaView() {
           <div className="text-xl font-semibold tracking-tight truncate">{profile.name.trim() || "Tamu"}</div>
         </div>
 
-        <Button variant="outline" size="icon" onClick={() => setProfileOpen(true)} aria-label="Edit nama" className="rounded-xl">
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={() => {
+            setProfileNameDraft(profile.name);
+            setProfileOpen(true);
+          }}
+          aria-label="Edit nama"
+          className="rounded-xl"
+        >
           <UserPen className="h-4 w-4" />
         </Button>
       </div>
@@ -170,7 +149,14 @@ export default function BerandaView() {
         </CardFooter>
       </Card>
 
-      <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
+      <Dialog
+        open={effectiveProfileDialogOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen && forceProfileDialogOpen) return;
+          if (nextOpen) setProfileNameDraft(profile.name);
+          setProfileOpen(nextOpen);
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
@@ -190,7 +176,7 @@ export default function BerandaView() {
             <Button
               variant="outline"
               onClick={() => {
-                if (!profile.name.trim()) return;
+                if (forceProfileDialogOpen) return;
                 setProfileOpen(false);
               }}
             >

@@ -211,20 +211,20 @@ export default function KategoriView() {
               </Button>
             </div>
 
-            <Tabs defaultValue="pemasukan" className="w-full">
+            <Tabs defaultValue="pengeluaran" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="pemasukan">Kategori Pemasukan</TabsTrigger>
                 <TabsTrigger value="pengeluaran">Kategori Pengeluaran</TabsTrigger>
+                <TabsTrigger value="pemasukan">Kategori Pemasukan</TabsTrigger>
               </TabsList>
 
-              <TabsContent value="pemasukan" className="mt-4">
+              <TabsContent value="pengeluaran" className="mt-4">
                 <KategoriList
-                  tipe="pemasukan"
-                  kategori={kategoriPemasukan}
+                  tipe="pengeluaran"
+                  kategori={kategoriPengeluaran}
                   showDeleted={showDeleted}
                   onTambah={(nama) => {
                     try {
-                      tambahKategori("pemasukan", nama);
+                      tambahKategori("pengeluaran", nama);
                       toast.success("Kategori ditambahkan");
                     } catch (e: any) {
                       toast.error(e?.message ?? "Gagal menambah kategori");
@@ -242,14 +242,14 @@ export default function KategoriView() {
                 />
               </TabsContent>
 
-              <TabsContent value="pengeluaran" className="mt-4">
+              <TabsContent value="pemasukan" className="mt-4">
                 <KategoriList
-                  tipe="pengeluaran"
-                  kategori={kategoriPengeluaran}
+                  tipe="pemasukan"
+                  kategori={kategoriPemasukan}
                   showDeleted={showDeleted}
                   onTambah={(nama) => {
                     try {
-                      tambahKategori("pengeluaran", nama);
+                      tambahKategori("pemasukan", nama);
                       toast.success("Kategori ditambahkan");
                     } catch (e: any) {
                       toast.error(e?.message ?? "Gagal menambah kategori");

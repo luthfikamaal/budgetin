@@ -351,8 +351,8 @@ export default function Dashboard() {
       </div>
 
       <div className="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-3">
-        <CardKpi label="Total Pemasukan" value={formatRupiah(totalPemasukan)} />
         <CardKpi label="Total Pengeluaran" value={formatRupiah(totalPengeluaran)} />
+        <CardKpi label="Total Pemasukan" value={formatRupiah(totalPemasukan)} />
         <CardKpi label="Saldo" value={formatRupiah(saldo)} />
       </div>
 
@@ -375,8 +375,8 @@ export default function Dashboard() {
                   <SelectValue placeholder="Pilih tipe" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="pemasukan">Pemasukan</SelectItem>
                   <SelectItem value="pengeluaran">Pengeluaran</SelectItem>
+                  <SelectItem value="pemasukan">Pemasukan</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -470,25 +470,25 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="pemasukan" className="w-full">
+            <Tabs defaultValue="pengeluaran" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="pemasukan">Kategori Pemasukan</TabsTrigger>
                 <TabsTrigger value="pengeluaran">Kategori Pengeluaran</TabsTrigger>
+                <TabsTrigger value="pemasukan">Kategori Pemasukan</TabsTrigger>
               </TabsList>
-
-              <TabsContent value="pemasukan" className="mt-4">
-                <KategoriList
-                  kategori={kategoriPemasukan}
-                  onTambah={(nama) => tambahKategori("pemasukan", nama)}
-                  onEdit={editKategori}
-                  onHapus={hapusKategori}
-                />
-              </TabsContent>
 
               <TabsContent value="pengeluaran" className="mt-4">
                 <KategoriList
                   kategori={kategoriPengeluaran}
                   onTambah={(nama) => tambahKategori("pengeluaran", nama)}
+                  onEdit={editKategori}
+                  onHapus={hapusKategori}
+                />
+              </TabsContent>
+
+              <TabsContent value="pemasukan" className="mt-4">
+                <KategoriList
+                  kategori={kategoriPemasukan}
+                  onTambah={(nama) => tambahKategori("pemasukan", nama)}
                   onEdit={editKategori}
                   onHapus={hapusKategori}
                 />
@@ -503,12 +503,12 @@ export default function Dashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <PieChart className="h-5 w-5 text-muted-foreground" />
-              Distribusi Pemasukan
+              Distribusi Pengeluaran
             </CardTitle>
             <CardDescription>Per kategori</CardDescription>
           </CardHeader>
           <CardContent className="h-[280px]">
-            <PieSection emptyText="Belum ada data pemasukan." data={chartPemasukan} />
+            <PieSection emptyText="Belum ada data pengeluaran." data={chartPengeluaran} />
           </CardContent>
         </Card>
 
@@ -516,12 +516,12 @@ export default function Dashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <PieChart className="h-5 w-5 text-muted-foreground" />
-              Distribusi Pengeluaran
+              Distribusi Pemasukan
             </CardTitle>
             <CardDescription>Per kategori</CardDescription>
           </CardHeader>
           <CardContent className="h-[280px]">
-            <PieSection emptyText="Belum ada data pengeluaran." data={chartPengeluaran} />
+            <PieSection emptyText="Belum ada data pemasukan." data={chartPemasukan} />
           </CardContent>
         </Card>
       </div>
@@ -544,8 +544,8 @@ export default function Dashboard() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="semua">Semua</SelectItem>
-                  <SelectItem value="pemasukan">Pemasukan</SelectItem>
                   <SelectItem value="pengeluaran">Pengeluaran</SelectItem>
+                  <SelectItem value="pemasukan">Pemasukan</SelectItem>
                 </SelectContent>
               </Select>
             </div>

@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 import { useBudgetinStore } from "@/lib/budgetin-store";
-import { formatRupiah } from "@/lib/finance";
 import { onOpenCreateTransactionModal } from "@/lib/fab-event";
 
 type Tipe = "pemasukan" | "pengeluaran";
@@ -43,7 +42,7 @@ function PillOption<T extends string>({
 }
 
 export default function CreateTransactionModal() {
-  const { today, kategoriAktif, kategoriById, submitTransaksi } = useBudgetinStore();
+  const { today, kategoriAktif, submitTransaksi } = useBudgetinStore();
 
   const [open, setOpen] = useState(false);
   const [formTipe, setFormTipe] = useState<Tipe>("pengeluaran");
@@ -57,25 +56,19 @@ export default function CreateTransactionModal() {
     [kategoriAktif, formTipe],
   );
 
-  useEffect(() => {
+  const effectiveKategoriId = useMemo(() => {
     const firstId = kategoriUntukForm[0]?.id ?? "";
-    if (!firstId) {
-      if (formKategoriId) setFormKategoriId("");
-      return;
-    }
-
+    if (!firstId) return "";
     const stillValid = kategoriUntukForm.some((k) => k.id === formKategoriId);
-    if (!formKategoriId || !stillValid) setFormKategoriId(firstId);
+    return stillValid && formKategoriId ? formKategoriId : firstId;
   }, [formKategoriId, kategoriUntukForm]);
 
   useEffect(() => {
-    return onOpenCreateTransactionModal(() => setOpen(true));
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    setFormTanggal(today);
-  }, [open, today]);
+    return onOpenCreateTransactionModal(() => {
+      setFormTanggal(today);
+      setOpen(true);
+    });
+  }, [today]);
 
   const nominalNumber = useMemo(() => {
     const cleaned = formNominal.replace(/[^0-9]/g, "");
@@ -89,13 +82,14 @@ export default function CreateTransactionModal() {
     return cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }, [formNominal]);
 
-  const selectedKategoriName = useMemo(() => {
-    const kat = kategoriById.get(formKategoriId);
-    return kat?.nama ?? "";
-  }, [formKategoriId, kategoriById]);
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen) setFormTanggal(today);
+        setOpen(nextOpen);
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Tambah Transaksi</DialogTitle>
@@ -124,7 +118,7 @@ export default function CreateTransactionModal() {
                   <PillOption
                     key={k.id}
                     value={k.id}
-                    selected={formKategoriId === k.id}
+                    selected={effectiveKategoriId === k.id}
                     onSelect={(v) => setFormKategoriId(v)}
                   >
                     {k.nama}
@@ -170,7 +164,7 @@ export default function CreateTransactionModal() {
           </Button>
           <Button
             onClick={() => {
-              if (!formKategoriId) {
+              if (!effectiveKategoriId) {
                 toast.error("Kategori wajib dipilih");
                 return;
               }
@@ -187,7 +181,7 @@ export default function CreateTransactionModal() {
                 tipe: formTipe,
                 nominal: nominalNumber,
                 tanggalISO: formTanggal,
-                kategoriId: formKategoriId,
+                kategoriId: effectiveKategoriId,
                 catatan: formCatatan.trim(),
               });
               toast.success("Transaksi ditambahkan");

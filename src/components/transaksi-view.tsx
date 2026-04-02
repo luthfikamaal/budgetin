@@ -146,8 +146,8 @@ export default function TransaksiView() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="semua">Semua</SelectItem>
-                    <SelectItem value="pemasukan">Pemasukan</SelectItem>
                     <SelectItem value="pengeluaran">Pengeluaran</SelectItem>
+                    <SelectItem value="pemasukan">Pemasukan</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
