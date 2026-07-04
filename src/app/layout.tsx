@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import BottomNav from "@/components/bottom-nav";
 import { Toaster } from "@/components/ui/sonner";
 import CreateTransactionModal from "@/components/create-transaction-modal";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -34,9 +35,12 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <div className="flex flex-col min-h-screen pb-20 bg-zinc-50 dark:bg-black">{children}</div>
-        <BottomNav />
-        <CreateTransactionModal />
+        <TooltipProvider>
+          <div className="flex flex-col min-h-screen pb-20 bg-zinc-50 dark:bg-black">{children}</div>
+          {/* <BottomNav /> */}
+          {/* <CreateTransactionModal /> */}
+
+        </TooltipProvider>
         <Toaster position="top-right" duration={5000} />
       </body>
     </html>

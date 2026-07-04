@@ -1,0 +1,83 @@
+{
+  "status": "success",
+  "data": {
+    "reportId": "cmr5ybsv30001j0vjjpbhbiok",
+    "userId": "cmr5w03580000h0vj6zspgh38",
+    "userName": "Emelka",
+    "startDate": "2026-06-30T17:00:00.000Z",
+    "endDate": "2026-07-31T16:59:59.999Z",
+    "createdAt": "2026-07-04T05:58:41.631Z",
+    "summary": {
+      "totalIncome": 8300000,
+      "totalExpense": 1200000,
+      "netBalance": 7100000,
+      "currency": "IDR"
+    },
+    "categorySummary": {
+      "Salary": 8000000,
+      "Others": 1500000
+    },
+    "transactions": [
+      {
+        "id": "cmr5ybsvi0002j0vjhpp0v7qm",
+        "transactionId": "cmr5w8xnn0005h0vj9le9kkq4",
+        "date": "2026-07-03T00:00:00.000Z",
+        "type": "INCOME",
+        "amount": 3000000,
+        "description": "Gaji",
+        "account": "Cash",
+        "category": "Salary"
+      },
+      {
+        "id": "cmr5ybsvi0003j0vjqusgu6tx",
+        "transactionId": "cmr5w12ht0003h0vjhes0vg77",
+        "date": "2026-07-04T00:00:00.000Z",
+        "type": "INCOME",
+        "amount": 100000,
+        "description": "Dikasih uang oleh ayah",
+        "account": "Cash",
+        "category": "Others"
+      },
+      {
+        "id": "cmr5ybsvi0004j0vje2iesqgt",
+        "transactionId": "cmr5wxkqv000aokvjpk53pdfr",
+        "date": "2026-07-04T00:00:00.000Z",
+        "type": "INCOME",
+        "amount": 5000000,
+        "description": "Gaji bulan Juli",
+        "account": "Bank BRI",
+        "category": "Salary"
+      },
+      {
+        "id": "cmr5ybsvi0005j0vj4zmxx4l8",
+        "transactionId": "cmr5wymbi000eokvjwxw1v36t",
+        "date": "2026-07-04T00:00:00.000Z",
+        "type": "EXPENSE",
+        "amount": 200000,
+        "description": "Tarik tunai ATM BRI",
+        "account": "Bank BRI",
+        "category": "Others"
+      },
+      {
+        "id": "cmr5ybsvi0006j0vj13e7ib7c",
+        "transactionId": "cmr5wymc2000fokvjikzxp7jx",
+        "date": "2026-07-04T00:00:00.000Z",
+        "type": "INCOME",
+        "amount": 200000,
+        "description": "Tarik tunai ATM BRI",
+        "account": "Cash",
+        "category": "Others"
+      },
+      {
+        "id": "cmr5ybsvi0007j0vjhiyezqti",
+        "transactionId": "cmr5wzlok000iokvjt38adkyr",
+        "date": "2026-07-04T00:00:00.000Z",
+        "type": "EXPENSE",
+        "amount": 1000000,
+        "description": "Transfer ke orang tua",
+        "account": "Bank BRI",
+        "category": "Others"
+      }
+    ]
+  }
+}
